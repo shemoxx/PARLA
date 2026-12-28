@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.register">Create an account | PARLA</title>
+  <meta name="description" content="PARLA: skincare and makeup from Olivane, Lunéva and Velmora.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fcfaf7">
+  <script src="/js/boot.js"></script>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/pages/register.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main id="main" tabindex="-1">
+    <div class="container auth">
+      <div class="auth-box">
+        <h1 data-i18n="auth.registerTitle"></h1>
+        <p data-i18n="auth.registerText"></p>
+        <form id="register-form">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="field">
+          <label for="f-fullName"><span data-i18n="auth.name"></span></label>
+          <input id="f-fullName" name="fullName" type="text" autocomplete="name" required aria-describedby="f-fullName-error" maxlength="100">
+          <p class="field-error" id="f-fullName-error" data-error-for="fullName"></p>
+        </div>
+        <div class="field">
+          <label for="f-email"><span data-i18n="auth.email"></span></label>
+          <input id="f-email" name="email" type="email" autocomplete="username" required aria-describedby="f-email-error" maxlength="254" dir="ltr">
+          <p class="field-error" id="f-email-error" data-error-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="f-password"><span data-i18n="auth.password"></span></label>
+          <span class="password"><input id="f-password" name="password" type="password" autocomplete="new-password" required aria-describedby="f-password-help f-password-error" dir="ltr"><button type="button" class="password-toggle" data-i18n="auth.showPassword" aria-controls="f-password"></button></span>
+          <p class="field-help" id="f-password-help" data-i18n="auth.passwordHelp"></p>
+          <p class="field-error" id="f-password-error" data-error-for="password"></p>
+        </div>
+        <div class="field">
+          <label for="f-confirmPassword"><span data-i18n="auth.confirm"></span></label>
+          <span class="password"><input id="f-confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required aria-describedby="f-confirmPassword-error" dir="ltr"><button type="button" class="password-toggle" data-i18n="auth.showPassword" aria-controls="f-confirmPassword"></button></span>
+          <p class="field-error" id="f-confirmPassword-error" data-error-for="confirmPassword"></p>
+        </div>
+        <button type="submit" class="button button-wide" data-i18n="auth.register"></button>
+        </form>
+        <p class="auth-switch"><span data-i18n="auth.haveAccount"></span> <a id="other-page" href="/login" data-i18n="auth.login"></a></p>
+      </div>
+      <img class="auth-image" src="/assets/images/site/textures.webp" alt="" width="1500" height="1100">
+    </div>
+  </main>
+  <noscript><p class="noscript">PARLA needs JavaScript. Please turn it on and reload the page.<br><span lang="ar" dir="rtl">يحتاج موقع PARLA إلى جافاسكريبت. يرجى تفعيله وإعادة تحميل الصفحة.</span></p></noscript>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

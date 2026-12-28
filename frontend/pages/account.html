@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.account">My account | PARLA</title>
+  <meta name="description" content="PARLA: skincare and makeup from Olivane, Lunéva and Velmora.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fcfaf7">
+  <script src="/js/boot.js"></script>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/pages/account.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main id="main" tabindex="-1">
+    <div class="container page">
+      <header class="page-head"><h1 id="hello" data-i18n="account.title"></h1></header>
+      <div class="account">
+        <nav class="account-nav" data-i18n-attr="aria-label:account.sections">
+          <a href="#personal" data-i18n="account.personal"></a>
+          <a href="#assessment" data-i18n="account.assessment"></a>
+          <a href="#wishlist" data-i18n="account.wishlist"></a>
+          <a href="#orders" data-i18n="account.orders"></a>
+          <a href="/admin" id="admin-link" data-i18n="account.manage" hidden></a>
+          <button type="button" id="logout" data-i18n="auth.logout"></button>
+        </nav>
+        <div class="account-sections">
+          <section id="personal">
+            <h2 data-i18n="account.personal"></h2>
+            <p data-i18n="account.personalText"></p>
+            <form id="profile-form" class="form-grid">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="field">
+          <label for="f-fullName"><span data-i18n="auth.name"></span></label>
+          <input id="f-fullName" name="fullName" type="text" autocomplete="name" required aria-describedby="f-fullName-error" maxlength="100">
+          <p class="field-error" id="f-fullName-error" data-error-for="fullName"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone"><span data-i18n="checkout.phone"></span> <small>(<span data-i18n="common.optional"></span>)</small></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-phone-error" maxlength="20" inputmode="tel" dir="ltr">
+          <p class="field-error" id="f-phone-error" data-error-for="phone"></p>
+        </div>
+        <div class="field">
+          <label for="f-address"><span data-i18n="checkout.street"></span> <small>(<span data-i18n="common.optional"></span>)</small></label>
+          <input id="f-address" name="address" type="text" autocomplete="street-address" aria-describedby="f-address-error" maxlength="255">
+          <p class="field-error" id="f-address-error" data-error-for="address"></p>
+        </div>
+        <div class="field">
+          <label for="f-city"><span data-i18n="checkout.city"></span> <small>(<span data-i18n="common.optional"></span>)</small></label>
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" aria-describedby="f-city-error" maxlength="80">
+          <p class="field-error" id="f-city-error" data-error-for="city"></p>
+        </div>
+            <button type="submit" class="button" data-i18n="account.save"></button>
+            </form>
+            <h3 data-i18n="account.details"></h3>
+            <dl class="facts" id="details"></dl>
+          </section>
+          <section id="assessment"><h2 data-i18n="account.assessment"></h2><div id="assessment-content" aria-busy="true"></div></section>
+          <section id="wishlist"><h2 data-i18n="account.wishlist"></h2><div id="wishlist-content" aria-busy="true"></div></section>
+          <section id="orders"><h2 data-i18n="account.orders"></h2><div id="orders-content" aria-busy="true"></div></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <noscript><p class="noscript">PARLA needs JavaScript. Please turn it on and reload the page.<br><span lang="ar" dir="rtl">يحتاج موقع PARLA إلى جافاسكريبت. يرجى تفعيله وإعادة تحميل الصفحة.</span></p></noscript>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

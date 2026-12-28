@@ -1,0 +1,93 @@
+/* Design tokens, fonts and plain elements. Logical properties are used
+   throughout (inline-start instead of left), so Arabic mirrors by itself. */
+
+@font-face { font-family: "Playfair Display"; src: url("/assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Lato; src: url("/assets/fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Lato; src: url("/assets/fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Alexandria; src: url("/assets/fonts/alexandria-arabic-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Alexandria; src: url("/assets/fonts/alexandria-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alexandria; src: url("/assets/fonts/alexandria-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+
+:root {
+  --ivory: #fcfaf7;
+  --cream: #f6efe7;
+  --sand: #e6d9cb;
+  --blush: #f2e0d9;
+  --cocoa: #3b2621;
+  --mocha: #73574c;
+  --rosewood: #96444a;
+  --olive: #56603c;
+  --error: #a3303a;
+  --control: #a08a7d;   /* borders of inputs: 3:1 against ivory */
+
+  --font-wordmark: "Playfair Display", Georgia, serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: Lato, "Helvetica Neue", Arial, sans-serif;
+  --heading-weight: 500;
+  --heading-line: 1.18;
+  --body-line: 1.65;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section: clamp(3rem, 7vw, 5.5rem);
+  --radius: 3px;
+  --ease: 180ms ease-out;
+}
+
+/* Arabic letters need their own typefaces and more room between lines. */
+:root[lang="ar"] {
+  --font-heading: Alexandria, Lato, "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Plex Arabic", Lato, "Segoe UI", Tahoma, sans-serif;
+  --heading-weight: 400;
+  --heading-line: 1.45;
+  --body-line: 1.85;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-block-start: 6rem; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ivory); color: var(--cocoa); font-family: var(--font-body); font-size: 1.0625rem; line-height: var(--body-line); overflow-wrap: break-word; }
+main { flex: 1; }
+main:focus, legend:focus, .result-title:focus { outline: none; }
+h1, h2, h3, h4, .h3, .h4 { margin: 0; font-family: var(--font-heading); font-weight: var(--heading-weight); line-height: var(--heading-line); text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.45rem + 2.4vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.25rem); }
+h3, .h3 { font-size: clamp(1.2rem, 1.1rem + .4vw, 1.45rem); }
+h4, .h4 { font-size: 1.0625rem; }
+:lang(ar) h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.8rem); }
+:lang(ar) h2 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.95rem); }
+:lang(ar) :is(h3, .h3) { font-size: clamp(1.1rem, 1.05rem + .3vw, 1.3rem); }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+address { font-style: normal; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--cocoa); outline-offset: 3px; }
+
+.container { width: 100%; max-width: calc(77.5rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.page { padding-block: clamp(1.5rem, 4vw, 3rem) var(--section); }
+.page-head { margin-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+.page-head p { margin-block-start: .5rem; color: var(--mocha); max-width: 60ch; }
+.section { padding-block: var(--section); }
+.section-flush { padding-block: 0; }
+.section-tint { background: var(--blush); }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 2rem; margin-block-end: clamp(1.25rem, 3vw, 2rem); }
+.section-head p { color: var(--mocha); margin-block-start: .25rem; }
+.lead { font-size: 1.1875rem; max-width: 62ch; }
+.fine-print { font-size: .9375rem; color: var(--mocha); max-width: 70ch; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.wordmark { font-family: var(--font-wordmark); font-weight: 500; font-size: 1.75rem; letter-spacing: .14em; line-height: 1; text-decoration: none; }
+.icon { inline-size: 1.5rem; block-size: 1.5rem; flex: none; }
+.flip-ltr, [dir="rtl"] .flip { transform: scaleX(-1); }
+[dir="rtl"] .flip-ltr { transform: none; }
+.noscript { padding: 3rem var(--gutter); text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

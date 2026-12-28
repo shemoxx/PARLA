@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+logs/
+backups/
+*.dump.sql
+frontend/assets/images/products/uploads/*
+!frontend/assets/images/products/uploads/.gitkeep
+.DS_Store
+.vscode/
+.idea/
